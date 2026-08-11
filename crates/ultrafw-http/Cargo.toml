@@ -1,0 +1,29 @@
+[package]
+name = "ultrafw-http"
+description = "HTTP/1.1 (and optionally HTTP/2) transport layer for UltraFW: Request/Response/Body types and a hyper-based server, independent of routing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+bytes = { workspace = true }
+futures-core = { version = "0.3", default-features = false }
+pin-project-lite = "0.2"
+http = { workspace = true }
+http-body = { workspace = true }
+http-body-util = { workspace = true }
+hyper = { workspace = true, features = ["server", "http1"] }
+hyper-util = { workspace = true, features = ["tokio", "server", "http1"] }
+tokio = { workspace = true, features = ["net", "rt", "time", "io-util"] }
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+
+[features]
+default = []
+json = ["dep:serde", "dep:serde_json"]
+http2 = ["hyper/http2", "hyper-util/http2", "hyper-util/server-auto"]
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }

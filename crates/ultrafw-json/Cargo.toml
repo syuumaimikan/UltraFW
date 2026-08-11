@@ -1,0 +1,14 @@
+[package]
+name = "ultrafw-json"
+description = "JSON ergonomics (Json<T> extractor/responder) for UltraFW, built on serde_json"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+ultrafw-http = { workspace = true, features = ["json"] }
+bytes = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

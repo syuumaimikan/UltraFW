@@ -1,0 +1,18 @@
+[package]
+name = "ultrafw-router"
+description = "Zero-copy, allocation-free-lookup radix/trie router used by UltraFW"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+criterion = "0.8"
+
+[[bench]]
+name = "router"
+path = "../../benches/router.rs"
+harness = false

@@ -1,0 +1,60 @@
+[package]
+name = "ultrafw"
+description = "UltraFW: a lightweight, fast, low-allocation async web framework"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+ultrafw-router = { workspace = true }
+ultrafw-http = { workspace = true }
+ultrafw-json = { workspace = true, optional = true }
+ultrafw-macros = { workspace = true, optional = true }
+bytes = { workspace = true }
+http = { workspace = true }
+tokio = { workspace = true, features = ["rt", "net", "time", "signal"] }
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+flate2 = { version = "1", optional = true }
+
+[features]
+default = ["json"]
+json = ["dep:serde", "dep:serde_json", "dep:ultrafw-json", "ultrafw-http/json"]
+macros = ["dep:ultrafw-macros"]
+static = ["tokio/fs", "tokio/io-util"]
+compression = ["dep:flate2"]
+http2 = ["ultrafw-http/http2"]
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "test-util"] }
+hyper = { workspace = true, features = ["client", "http1"] }
+hyper-util = { workspace = true, features = ["tokio", "client", "client-legacy", "http1"] }
+http-body-util = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+
+[[example]]
+name = "hello"
+path = "../../examples/hello.rs"
+required-features = ["json"]
+
+[[example]]
+name = "full"
+path = "../../examples/full.rs"
+required-features = ["json"]
+
+[dev-dependencies.criterion]
+version = "0.8"
+features = ["async_tokio"]
+
+[[bench]]
+name = "http"
+path = "../../benches/http.rs"
+harness = false
+required-features = ["json"]
+
+[[test]]
+name = "integration"
+path = "../../tests/integration.rs"
+required-features = ["json"]

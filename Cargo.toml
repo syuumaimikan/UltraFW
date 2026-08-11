@@ -1,0 +1,42 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/ultrafw",
+    "crates/ultrafw-router",
+    "crates/ultrafw-http",
+    "crates/ultrafw-json",
+    "crates/ultrafw-macros",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/syuumaimikan/ultrafw"
+rust-version = "1.75"
+
+[workspace.dependencies]
+ultrafw-router = { path = "crates/ultrafw-router", version = "0.1.0" }
+ultrafw-http = { path = "crates/ultrafw-http", version = "0.1.0" }
+ultrafw-json = { path = "crates/ultrafw-json", version = "0.1.0" }
+ultrafw-macros = { path = "crates/ultrafw-macros", version = "0.1.0" }
+
+tokio = { version = "1", default-features = false }
+hyper = { version = "1", default-features = false }
+hyper-util = { version = "0.1", default-features = false }
+http = "1"
+http-body = "1"
+http-body-util = "0.1"
+bytes = "1"
+serde = "1"
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "unwind"
+strip = true
+
+[profile.bench]
+inherits = "release"
